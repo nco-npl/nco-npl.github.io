@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foundational learning, skills and non-formal education resources for community learning centres.">
+  <title>Learning Resources</title>
+
+  <!-- Existing project analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5C2E4G68KK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-5C2E4G68KK');
+  </script>
+  <script>
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'yp7eypvakd');
+  </script>
+
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #155eef;
+      --blue-dark: #1249b8;
+      --blue-soft: #eff6ff;
+      --cyan: #0891b2;
+      --ink: #17202e;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --surface: #ffffff;
+      --background: #f6f8fc;
+      --shadow: 0 14px 34px rgba(23, 37, 84, .09);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.pdf-open { overflow: hidden; }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .hero {
+      background: var(--background);
+    }
+    .hero-inner, main, footer { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .hero-inner { padding: 42px 0 26px; }
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+
+    main { padding-bottom: 64px; }
+    .explorer {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(23, 37, 84, .05);
+    }
+    .tabs {
+      display: flex;
+      gap: 24px;
+      margin-top: 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 8px 2px 11px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: #475467;
+      font-weight: 750;
+      font-size: .9rem;
+      text-align: center;
+      white-space: nowrap;
+      transition: border-color .18s ease, color .18s ease;
+    }
+    .tab:hover { color: var(--blue); }
+    .tab[aria-selected="true"] {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      background: transparent;
+      box-shadow: none;
+    }
+    .tab-count {
+      display: inline-grid;
+      min-width: 26px;
+      height: 26px;
+      margin-left: 0;
+      padding: 0 7px;
+      place-items: center;
+      border-radius: 20px;
+      background: #eaecf0;
+      color: #475467;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    .tab[aria-selected="true"] .tab-count { background: var(--blue-soft); color: var(--blue-dark); }
+
+    .controls {
+      margin-top: 12px;
+    }
+    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .category-filter {
+      min-height: 30px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #475467;
+      font-size: .74rem;
+      font-weight: 650;
+      transition: border-color .18s ease, background .18s ease, color .18s ease;
+    }
+    .category-filter:hover { border-color: #84adff; color: var(--blue-dark); }
+    .category-filter[aria-pressed="true"] { border-color: #b2ccff; background: var(--blue-soft); color: var(--blue-dark); }
+    .field { position: relative; }
+    .search-field { margin: 0; }
+    .field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .search-icon {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      width: 19px;
+      height: 19px;
+      transform: translateY(-50%);
+      color: #667085;
+      pointer-events: none;
+    }
+    input {
+      width: 100%;
+      height: 52px;
+      border: 1px solid #d0d5dd;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    input { padding: 0 44px 0 48px; }
+    input::placeholder { color: #98a2b3; }
+    input:focus, .tab:focus-visible, .category-filter:focus-visible, .clear-button:focus-visible, .resource-card:focus-visible {
+      border-color: #84adff;
+      box-shadow: 0 0 0 4px rgba(21,94,239,.13);
+      outline: none;
+    }
+    .clear-button {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      display: none;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 50%;
+      background: #f2f4f7;
+      color: #475467;
+      line-height: 1;
+    }
+    .clear-button.visible { display: block; }
+
+    .results-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 26px 2px 14px; }
+    .results-bar h2 { margin: 0; color: var(--navy); font-size: clamp(1.32rem, 3vw, 1.72rem); letter-spacing: -.025em; }
+    .result-count { margin: 0; color: var(--muted); font-size: .92rem; white-space: nowrap; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .resource-card {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 220px;
+      flex-direction: column;
+      padding: 17px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(16,24,40,.025);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .resource-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .resource-card:hover { transform: translateY(-2px); border-color: #b2ccff; box-shadow: 0 8px 22px rgba(23, 37, 84, .08); }
+    .resource-card:hover::after { transform: scaleX(1); }
+    .card-top { display: flex; min-height: 76px; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .resource-icon {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #eff6ff, #e0f2fe);
+      color: var(--blue-dark);
+      font-size: 1.25rem;
+      font-weight: 850;
+      letter-spacing: -.03em;
+    }
+    .resource-icon img { width: 100%; height: 100%; padding: 7px; object-fit: contain; background: #fff; }
+    .resource-type {
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #f2f4f7;
+      color: #475467;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .resource-card h3 { margin: 12px 0 5px; color: #101828; font-size: 1rem; line-height: 1.3; letter-spacing: -.012em; }
+    .resource-card p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: .9rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; }
+    .category-pill { overflow: hidden; color: var(--blue-dark); font-size: .76rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .open-icon { color: #98a2b3; font-size: 1.1rem; transition: color .18s ease, transform .18s ease; }
+    .resource-card:hover .open-icon { color: var(--blue); transform: translate(2px, -2px); }
+
+    .empty-state {
+      display: none;
+      padding: 64px 24px;
+      border: 1px dashed #b8c4d4;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.65);
+      text-align: center;
+    }
+    .empty-state.visible { display: block; }
+    .empty-mark { display: grid; width: 56px; height: 56px; margin: 0 auto 16px; place-items: center; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 1.5rem; }
+    .empty-state h3 { margin: 0 0 6px; }
+    .empty-state p { margin: 0; color: var(--muted); }
+
+    .video-panel {
+      display: block;
+    }
+    .video-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+    .video-intro p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .competency-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .competency-button {
+      min-height: 34px;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #475467;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .competency-button:hover { border-color: #84adff; color: var(--blue-dark); }
+    .competency-button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .video-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, .72fr); gap: 14px; align-items: start; }
+    .video-stage, .video-playlist {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .video-stage-title { margin: 13px 2px 2px; color: #101828; font-size: 1.05rem; line-height: 1.4; }
+    .video-stage-meta { margin: 4px 2px 0; color: var(--muted); font-size: .8rem; }
+    .video-playlist { max-height: 590px; overflow-y: auto; }
+    .video-playlist h3 { margin: 2px 2px 10px; color: var(--navy); font-size: .95rem; }
+    .playlist-items { display: flex; flex-direction: column; gap: 5px; }
+    .playlist-item {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #344054;
+      text-align: left;
+    }
+    .playlist-item:hover { background: #f2f4f7; }
+    .playlist-item[aria-current="true"] { background: var(--blue-soft); color: var(--blue-dark); }
+    .playlist-item-title { font-size: .8rem; font-weight: 680; line-height: 1.4; }
+    .video-number {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: .75rem;
+      font-weight: 850;
+    }
+    .video-frame-large {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #071224;
+      aspect-ratio: 16 / 9;
+    }
+    .video-frame-large iframe, .video-frame-large > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .pdf-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      background: #344054;
+    }
+    .pdf-toolbar {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      border-bottom: 1px solid #d0d5dd;
+      background: #fff;
+    }
+    .pdf-title {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 750;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pdf-close {
+      min-height: 36px;
+      padding: 6px 14px;
+      border: 1px solid #d0d5dd;
+      border-radius: 9px;
+      background: #fff;
+      color: #344054;
+      font-size: .84rem;
+      font-weight: 750;
+    }
+    .pdf-close:hover { border-color: #84adff; color: var(--blue-dark); }
+    .pdf-frame { width: 100%; flex: 1; border: 0; background: #fff; }
+    footer { padding: 0 0 34px; color: var(--muted); font-size: .82rem; text-align: center; }
+
+    @media (max-width: 900px) {
+      .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-workspace { grid-template-columns: 1fr; }
+      .video-playlist { max-height: none; }
+    }
+    @media (max-width: 650px) {
+      .hero-inner, main, footer { width: min(100% - 24px, 1180px); }
+      .hero-inner { padding: 30px 2px 20px; }
+      .explorer { padding: 9px; }
+      .tabs { gap: 18px; }
+      .tab { font-size: .82rem; }
+      .tab { min-height: 48px; }
+      .resource-grid { grid-template-columns: 1fr; gap: 13px; }
+      .video-intro { align-items: flex-start; flex-direction: column; }
+      .resource-card { min-height: 210px; }
+      .results-bar { margin-top: 28px; align-items: flex-end; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Digital Learning Resources</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="explorer" aria-label="Resource filters">
+      <div class="field search-field">
+        <label for="search">Search all resources by name</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search all resources by name…" autocomplete="off">
+        <button class="clear-button" id="clear-search" type="button" aria-label="Clear search">×</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Resource collections">
+        <button class="tab" id="tab-literacy-video" type="button" role="tab" aria-selected="true" aria-controls="video-panel" data-tab="literacy-video">Foundational Literacy Videos <span class="tab-count"></span></button>
+        <button class="tab" id="tab-foundational" type="button" role="tab" aria-selected="false" aria-controls="resource-grid" data-tab="foundational" tabindex="-1">Foundational Learning <span class="tab-count"></span></button>
+        <button class="tab" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="resource-grid" data-tab="skills" tabindex="-1">Skills <span class="tab-count"></span></button>
+        <button class="tab" id="tab-nfe" type="button" role="tab" aria-selected="false" aria-controls="resource-grid" data-tab="nfe" tabindex="-1">NFE Resources <span class="tab-count"></span></button>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <div class="category-pills" id="category-pills" role="group" aria-label="Filter by category"></div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <h2 id="collection-title">Foundational Literacy Videos</h2>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </div>
+
+    <section class="resource-grid" id="resource-grid" role="tabpanel" aria-labelledby="tab-foundational" hidden></section>
+    <section class="video-panel" id="video-panel" role="tabpanel" aria-labelledby="tab-literacy-video" hidden>
+      <div class="video-intro">
+        <p>Select a competency, then choose a lesson from its playlist.</p>
+      </div>
+      <div class="competency-tabs" id="competency-tabs" role="group" aria-label="Select competency"></div>
+      <div class="video-workspace">
+        <div class="video-stage">
+          <div class="video-frame-large"><div id="literacy-player"></div></div>
+          <h3 class="video-stage-title" id="video-stage-title"></h3>
+          <p class="video-stage-meta" id="video-stage-meta"></p>
+        </div>
+        <aside class="video-playlist" aria-label="Competency video playlist">
+          <h3 id="playlist-title"></h3>
+          <div class="playlist-items" id="playlist-items"></div>
+        </aside>
+      </div>
+    </section>
+    <div class="empty-state" id="empty-state">
+      <div class="empty-mark" aria-hidden="true">⌕</div>
+      <h3>No resources found</h3>
+      <p>Try another name, category or resource tab.</p>
+    </div>
+  </main>
+
+  <div class="pdf-viewer" id="pdf-viewer" role="dialog" aria-modal="true" aria-labelledby="pdf-title" hidden>
+    <div class="pdf-toolbar">
+      <span class="pdf-title" id="pdf-title"></span>
+      <button class="pdf-close" id="pdf-close" type="button">Close PDF</button>
+    </div>
+    <iframe class="pdf-frame" id="pdf-frame" title="PDF document"></iframe>
+  </div>
+
+  <footer>Learning resources for Community Learning Centres in Nepal</footer>
+
+  <script>
+    let resources = [];
+
+    const tabNames = {
+      foundational: 'Foundational Learning',
+      skills: 'Skills',
+      nfe: 'NFE Resources',
+      'literacy-video': 'Foundational Literacy Videos'
+    };
+    const centerCampaignMapping = { khadwa_bangai: 'Khadwa Bangai CLC' };
+    let literacyCompetencies = [];
+    let literacyVideos = [];
+    const state = { tab: 'literacy-video', search: '', category: 'all' };
+
+    const grid = document.getElementById('resource-grid');
+    const searchInput = document.getElementById('search');
+    const clearSearch = document.getElementById('clear-search');
+    const categoryPills = document.getElementById('category-pills');
+    const resultCount = document.getElementById('result-count');
+    const collectionTitle = document.getElementById('collection-title');
+    const emptyState = document.getElementById('empty-state');
+    const controls = document.getElementById('controls');
+    const videoPanel = document.getElementById('video-panel');
+    const competencyTabs = document.getElementById('competency-tabs');
+    const playlistItems = document.getElementById('playlist-items');
+    const playlistTitle = document.getElementById('playlist-title');
+    const videoStageTitle = document.getElementById('video-stage-title');
+    const videoStageMeta = document.getElementById('video-stage-meta');
+    const pdfViewer = document.getElementById('pdf-viewer');
+    const pdfFrame = document.getElementById('pdf-frame');
+    const pdfTitle = document.getElementById('pdf-title');
+    const pdfClose = document.getElementById('pdf-close');
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    let activeCompetency = 1;
+    let activeLiteracyIndex = 0;
+    let pdfOpener = null;
+
+    const centerParam = new URLSearchParams(window.location.search).get('center')?.trim() || '';
+    const centerCampaign = centerCampaignMapping[centerParam] || centerParam || 'not_set';
+    if (centerParam && typeof clarity === 'function') {
+      const campaign = centerCampaign;
+      clarity('set', 'center', centerParam);
+      clarity('set', 'campaign', campaign);
+    }
+    if (typeof gtag === 'function') {
+      gtag('set', 'user_properties', { center_id: centerParam || 'not_set', center_campaign: centerCampaign });
+      gtag('event', 'resource_library_view', { center_id: centerParam || 'not_set', center_campaign: centerCampaign });
+    }
+
+    function trackEvent(name, details = {}) {
+      const payload = {
+        center_id: centerParam || 'not_set',
+        center_campaign: centerCampaign,
+        ...details
+      };
+      if (typeof gtag === 'function') gtag('event', name, payload);
+      if (typeof clarity === 'function') clarity('event', name);
+    }
+
+    function trackedUrl(rawUrl) {
+      if (!centerParam || rawUrl.toLowerCase().endsWith('.pdf')) return rawUrl;
+      try {
+        const url = new URL(rawUrl);
+        url.searchParams.set('utm_source', 'technical_support');
+        url.searchParams.set('utm_medium', 'bookmark');
+        url.searchParams.set('utm_campaign', centerCampaignMapping[centerParam] || centerParam);
+        return url.toString();
+      } catch (_) {
+        return rawUrl;
+      }
+    }
+
+    function initials(title) {
+      const words = title.replace(/[—–]/g, ' ').trim().split(/\s+/).filter(Boolean);
+      const latin = words.filter(word => /[A-Za-z]/.test(word));
+      const source = latin.length ? latin : words;
+      return source.slice(0, 2).map(word => word[0]).join('').toUpperCase();
+    }
+
+    function openPdf(url, title, opener) {
+      pdfOpener = opener;
+      pdfTitle.textContent = title;
+      pdfFrame.src = url;
+      pdfViewer.hidden = false;
+      document.body.classList.add('pdf-open');
+      pdfClose.focus();
+    }
+
+    function closePdf() {
+      pdfViewer.hidden = true;
+      pdfFrame.src = 'about:blank';
+      document.body.classList.remove('pdf-open');
+      if (pdfOpener) pdfOpener.focus();
+      pdfOpener = null;
+    }
+
+    function makeCard(item) {
+      const card = document.createElement('a');
+      card.className = 'resource-card';
+      card.href = trackedUrl(item.url);
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.setAttribute('aria-label', `${item.title} — opens in a new tab`);
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+      const icon = document.createElement('div');
+      icon.className = 'resource-icon';
+      if (item.icon) {
+        const image = document.createElement('img');
+        image.src = item.icon;
+        image.alt = '';
+        image.addEventListener('error', () => {
+          image.remove();
+          icon.textContent = initials(item.title);
+        });
+        icon.appendChild(image);
+      } else {
+        icon.textContent = initials(item.title);
+      }
+      const type = document.createElement('span');
+      type.className = 'resource-type';
+      type.textContent = item.type;
+      top.append(icon, type);
+
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      const description = document.createElement('p');
+      description.textContent = item.description;
+
+      const footer = document.createElement('div');
+      footer.className = 'card-footer';
+      const category = document.createElement('span');
+      category.className = 'category-pill';
+      category.textContent = item.category;
+      const open = document.createElement('span');
+      open.className = 'open-icon';
+      open.setAttribute('aria-hidden', 'true');
+      open.textContent = '↗';
+      footer.append(category, open);
+      card.append(top, title, description, footer);
+
+      card.addEventListener('click', event => {
+        if (item.type?.toLocaleLowerCase() === 'pdf' || item.url.toLocaleLowerCase().endsWith('.pdf')) {
+          event.preventDefault();
+          openPdf(item.url, item.title, card);
+        }
+        trackEvent('resource_click', {
+          resource_title: item.title,
+          resource_url: card.href,
+          resource_collection: item.tab,
+          resource_category: item.category,
+          resource_type: item.type
+        });
+      });
+      return card;
+    }
+
+    function renderLiteracyVideos() {
+      if (!literacyVideos.length) return;
+      const competencies = literacyCompetencies.map(competency => Number(competency.id));
+      if (!competencies.includes(activeCompetency)) activeCompetency = competencies[0];
+
+      function competencyTitle(competency) {
+        return literacyCompetencies.find(item => Number(item.id) === competency)?.title || `Competency ${competency}`;
+      }
+
+      const competencyButtons = competencies.map(competency => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'competency-button';
+        button.textContent = competencyTitle(competency);
+        button.setAttribute('aria-pressed', competency === activeCompetency);
+        button.addEventListener('click', () => {
+          activeCompetency = competency;
+          activeLiteracyIndex = literacyVideos.findIndex(video => Number(video.competency) === competency);
+          renderLiteracyVideos();
+          trackEvent('video_competency_view', { competency_number: competency, resource_collection: 'literacy-video' });
+        });
+        return button;
+      });
+      competencyTabs.replaceChildren(...competencyButtons);
+
+      const competencyVideos = literacyVideos
+        .map((video, index) => ({ video, index }))
+        .filter(item => Number(item.video.competency) === activeCompetency);
+      if (!competencyVideos.some(item => item.index === activeLiteracyIndex)) {
+        activeLiteracyIndex = competencyVideos[0].index;
+      }
+      playlistTitle.textContent = `${competencyTitle(activeCompetency)} · ${competencyVideos.length} ${competencyVideos.length === 1 ? 'video' : 'videos'}`;
+
+      const items = competencyVideos.map((item, position) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'playlist-item';
+        button.dataset.videoIndex = item.index;
+        button.setAttribute('aria-current', item.index === activeLiteracyIndex);
+        const number = document.createElement('span');
+        number.className = 'video-number';
+        number.textContent = position + 1;
+        const title = document.createElement('span');
+        title.className = 'playlist-item-title';
+        title.textContent = item.video.title;
+        button.append(number, title);
+        button.addEventListener('click', () => loadLiteracyVideo(item.index, true));
+        return button;
+      });
+      playlistItems.replaceChildren(...items);
+      loadLiteracyVideo(activeLiteracyIndex);
+    }
+
+    function loadLiteracyVideo(index, userInitiated = false) {
+      const video = literacyVideos[index];
+      if (!video) return;
+      activeLiteracyIndex = index;
+      activeCompetency = Number(video.competency);
+      videoStageTitle.textContent = video.title;
+      videoStageMeta.textContent = `Competency ${activeCompetency} · Video ${index + 1} of ${literacyVideos.length}`;
+      playlistItems.querySelectorAll('.playlist-item').forEach(item => {
+        item.setAttribute('aria-current', Number(item.dataset.videoIndex) === index);
+      });
+      if (literacyPlayer && playerReady) literacyPlayer.cueVideoById(video.id);
+      if (userInitiated) {
+        trackEvent('video_select', {
+          video_title: video.title,
+          video_id: video.id,
+          competency_number: activeCompetency,
+          playlist_index: index + 1,
+          resource_collection: 'literacy-video'
+        });
+      }
+    }
+
+    function updateCategories() {
+      const available = [...new Set(resources.filter(item => item.tab === state.tab).map(item => item.category))].sort();
+      const previous = state.category;
+      state.category = available.includes(previous) ? previous : 'all';
+      const categories = [{ value: 'all', label: 'All' }, ...available.map(category => ({ value: category, label: category }))];
+      const buttons = categories.map(category => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'category-filter';
+        button.textContent = category.label;
+        button.dataset.category = category.value;
+        button.setAttribute('aria-pressed', state.category === category.value);
+        button.addEventListener('click', () => {
+          state.category = category.value;
+          updateCategories();
+          render();
+        });
+        return button;
+      });
+      categoryPills.replaceChildren(...buttons);
+    }
+
+    function render() {
+      const query = state.search.trim().toLocaleLowerCase();
+      const videoMode = state.tab === 'literacy-video' && !query;
+      controls.hidden = state.tab === 'literacy-video';
+      videoPanel.hidden = !videoMode;
+      if (!videoMode && literacyPlayer && playerReady && literacyPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+        literacyPlayer.pauseVideo();
+      }
+      if (videoMode) {
+        grid.hidden = true;
+        emptyState.classList.remove('visible');
+        collectionTitle.textContent = tabNames[state.tab];
+        resultCount.textContent = '';
+        return;
+      }
+
+      const videoResources = literacyVideos.map((video, index) => ({
+        tab: 'literacy-video',
+        category: 'Foundational Literacy Videos',
+        title: video.title,
+        url: `https://www.youtube.com/watch?v=${video.id}`,
+        org: 'CEHRD',
+        type: 'Video',
+        description: `${video.competencyTitle}. Foundational literacy video ${index + 1} of ${literacyVideos.length}.`
+      }));
+      const searchableResources = query ? [...resources, ...videoResources] : resources;
+      const filtered = searchableResources.filter(item => {
+        const text = `${item.title} ${item.description} ${item.category} ${item.org}`.toLocaleLowerCase();
+        if (query) return text.includes(query);
+        return item.tab === state.tab && (state.category === 'all' || item.category === state.category);
+      });
+
+      grid.replaceChildren(...filtered.map(makeCard));
+      grid.hidden = filtered.length === 0;
+      emptyState.classList.toggle('visible', filtered.length === 0);
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'resource' : 'resources'}`;
+      collectionTitle.textContent = query ? 'Search Results' : (state.category === 'all' ? tabNames[state.tab] : state.category);
+      clearSearch.classList.toggle('visible', Boolean(state.search));
+    }
+
+    function selectTab(tabName, focusTab = false) {
+      state.tab = tabName;
+      state.category = 'all';
+      tabs.forEach(tab => {
+        const selected = tab.dataset.tab === tabName;
+        tab.setAttribute('aria-selected', selected);
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focusTab) tab.focus();
+      });
+      const active = tabs.find(tab => tab.dataset.tab === tabName);
+      if (tabName === 'literacy-video') {
+        videoPanel.setAttribute('aria-labelledby', active.id);
+      } else {
+        grid.setAttribute('aria-labelledby', active.id);
+      }
+      updateCategories();
+      render();
+      trackEvent('resource_tab_view', { resource_collection: tabName });
+    }
+
+    function updateTabCounts() {
+      tabs.forEach(tab => {
+        const count = tab.dataset.tab === 'literacy-video'
+          ? literacyVideos.length
+          : resources.filter(item => item.tab === tab.dataset.tab).length;
+        tab.querySelector('.tab-count').textContent = count;
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => selectTab(tab.dataset.tab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const next = (tabs.indexOf(tab) + direction + tabs.length) % tabs.length;
+        selectTab(tabs[next].dataset.tab, true);
+      });
+    });
+    searchInput.addEventListener('input', event => { state.search = event.target.value; render(); });
+    clearSearch.addEventListener('click', () => { searchInput.value = ''; state.search = ''; searchInput.focus(); render(); });
+    pdfClose.addEventListener('click', closePdf);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !pdfViewer.hidden) closePdf();
+    });
+    let literacyPlayer = null;
+    let playerReady = false;
+    const activeVideoIds = new Set();
+    function initYouTubeTracking() {
+      if (literacyPlayer || !window.YT?.Player || !literacyVideos.length) return;
+      const initialVideo = literacyVideos[activeLiteracyIndex];
+      literacyPlayer = new YT.Player('literacy-player', {
+        videoId: initialVideo.id,
+        playerVars: { rel: 0, playsinline: 1 },
+        events: {
+          onReady() {
+            playerReady = true;
+          },
+          onStateChange(event) {
+            const data = event.target.getVideoData?.() || {};
+            const videoId = data.video_id || literacyVideos[activeLiteracyIndex]?.id || '';
+            const index = literacyVideos.findIndex(video => video.id === videoId);
+            const video = literacyVideos[index] || literacyVideos[activeLiteracyIndex];
+            if (event.data === YT.PlayerState.PLAYING && !activeVideoIds.has(videoId)) {
+              activeVideoIds.add(videoId);
+              trackEvent('video_start', {
+                video_title: data.title || video.title,
+                video_id: videoId,
+                competency_number: video.competency,
+                playlist_index: index + 1,
+                resource_collection: 'literacy-video'
+              });
+            } else if (event.data === YT.PlayerState.ENDED) {
+              trackEvent('video_complete', {
+                video_title: data.title || video.title,
+                video_id: videoId,
+                competency_number: video.competency,
+                playlist_index: index + 1,
+                resource_collection: 'literacy-video'
+              });
+            }
+          }
+        }
+      });
+    }
+    window.onYouTubeIframeAPIReady = initYouTubeTracking;
+    const youtubeApi = document.createElement('script');
+    youtubeApi.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(youtubeApi);
+
+    async function loadResourceData() {
+      try {
+        const response = await fetch('resources.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`Could not load resources.json (${response.status})`);
+        const data = await response.json();
+        resources = Array.isArray(data.resources) ? data.resources : [];
+        literacyCompetencies = Array.isArray(data.literacyPlaylist?.competencies) ? data.literacyPlaylist.competencies : [];
+        literacyVideos = literacyCompetencies.flatMap(competency =>
+          (Array.isArray(competency.videos) ? competency.videos : []).map(video => ({
+            ...video,
+            competency: Number(competency.id),
+            competencyTitle: competency.title
+          }))
+        );
+        renderLiteracyVideos();
+        updateTabCounts();
+        updateCategories();
+        render();
+        initYouTubeTracking();
+      } catch (error) {
+        console.error(error);
+        grid.hidden = true;
+        collectionTitle.textContent = 'Resources unavailable';
+        resultCount.textContent = '';
+        emptyState.classList.add('visible');
+        emptyState.querySelector('h3').textContent = 'Could not load resources';
+        emptyState.querySelector('p').textContent = 'Open this page through a web server and check resources.json.';
+      }
+    }
+
+    loadResourceData();
+  </script>
+</body>
+</html>

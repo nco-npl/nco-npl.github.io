@@ -1,0 +1,125 @@
+{
+  "resources": [
+    { "tab": "foundational", "category": "English Learning", "title": "Akelius", "url": "https://languages.akelius.education/", "icon": "img/akelius.png", "org": "Akelius", "type": "Website", "description": "Interactive lessons and practice for learning English." },
+    { "tab": "foundational", "category": "English Learning", "title": "LearnEnglish Kids", "url": "https://learnenglishkids.britishcouncil.org/", "icon": "img/british_council.png", "org": "British Council", "type": "Website", "description": "English vocabulary games, songs, stories and activities for children." },
+    { "tab": "foundational", "category": "Literacy & Reading", "title": "Let's Read", "url": "https://www.letsreadasia.org/", "icon": "img/letsread.png", "org": "The Asia Foundation", "type": "Library", "description": "A free digital library of children's books in local languages." },
+    { "tab": "foundational", "category": "Literacy & Reading", "title": "Hamra Ramaila Kathaharu", "url": "https://katha.olenepal.org/", "icon": "img/olenepal.png", "org": "OLE Nepal", "type": "Stories", "description": "A collection of engaging digital stories for children." },
+    { "tab": "foundational", "category": "Literacy & Reading", "title": "E-Pustakalaya", "url": "https://pustakalaya.org/", "icon": "img/pustakalaya.png", "org": "OLE Nepal", "type": "Library", "description": "A free and open digital library with books and learning materials." },
+    { "tab": "foundational", "category": "Learning Platforms", "title": "Learning Passport Nepal", "url": "https://nepal.learningpassport.org/", "icon": "img/nepal_lp.png", "org": "UNICEF", "type": "Platform", "description": "A digital platform offering learning content for children and young people." },
+    { "tab": "foundational", "category": "Curriculum & STEM", "title": "Sikai Chautari", "url": "https://learning.cehrd.gov.np/", "icon": "img/cehrd.png", "org": "CEHRD", "type": "Platform", "description": "Nepal's official virtual learning portal with curriculum-aligned resources." },
+    { "tab": "foundational", "category": "Curriculum & STEM", "title": "ALP Learning Cards", "url": "https://learning.cehrd.gov.np/course/view.php?id=17#section-0", "icon": "img/cehrd.png", "org": "CEHRD", "type": "Course", "description": "Learning cards and materials for the Accelerated Learning Programme." },
+    { "tab": "foundational", "category": "Curriculum & STEM", "title": "E-Paath", "url": "https://epaath.olenepal.org/", "icon": "img/olenepal.png", "org": "OLE Nepal", "type": "Activities", "description": "Interactive, curriculum-aligned learning activities for children." },
+    { "tab": "foundational", "category": "Curriculum & STEM", "title": "PhET Interactive Simulations", "url": "https://phet.colorado.edu/", "icon": "img/phet.png", "org": "University of Colorado Boulder", "type": "Activities", "description": "Interactive science and mathematics simulations for hands-on learning." },
+
+    { "tab": "skills", "category": "Life Skills", "title": "Rupantaran", "url": "https://rupantaran.learningpassport.org/", "icon": "img/nepal_rup.png", "org": "UNICEF", "type": "Platform", "description": "A digital platform supporting life skills and social transformation." },
+    { "tab": "skills", "category": "Life Skills", "title": "Stress Management", "url": "https://library.learningpassport.org/#/course/2817/item/32273", "org": "Learning Passport", "type": "Course", "description": "Practical learning content for understanding and managing stress." },
+    { "tab": "skills", "category": "Online Safety", "title": "Online Safety Educator Toolkit", "url": "https://library.learningpassport.org/#/course/2551/item/29825", "org": "Learning Passport", "type": "Toolkit", "description": "Guidance and activities for educators teaching online safety." },
+    { "tab": "skills", "category": "Online Safety", "title": "Online Safety Course", "url": "https://library.learningpassport.org/#/course/2552/item/29879", "org": "Learning Passport", "type": "Course", "description": "Core lessons for safer, more responsible online behaviour." },
+    { "tab": "skills", "category": "Online Safety", "title": "Online Safety Toolkit — Nepali", "url": "docs/Online_Safety_Toolkit_Nepali.pdf", "org": "Hamro Palo", "type": "PDF", "description": "A practical online safety toolkit in the Nepali language." },
+    { "tab": "skills", "category": "Digital Skills", "title": "Computer and Operating System Basics", "url": "https://library.learningpassport.org/#/course/2562", "org": "Learning Passport", "type": "Course", "description": "An introduction to computers and operating system essentials." },
+    { "tab": "skills", "category": "Digital Skills", "title": "Word, Excel and PowerPoint", "url": "https://library.learningpassport.org/", "org": "Learning Passport", "type": "Course", "description": "Learning materials for essential office productivity tools." },
+    { "tab": "skills", "category": "Digital Skills", "title": "Nepali Typeshala", "url": "https://nepali-typeshala.vercel.app/", "org": "Nepali Typeshala", "type": "Practice", "description": "Typing practice for Nepali and English keyboards." },
+
+    { "tab": "nfe", "category": "CLC Management", "title": "डिजिटल उपकरण सञ्चालन तथा क्षति रिपोर्टिङ मार्गदर्शन", "url": "docs/clc_digital_device_sop.pdf", "org": "CEHRD / UNICEF", "type": "PDF", "description": "Guidance for operating, monitoring and reporting damage to digital devices." },
+    { "tab": "nfe", "category": "CLC Management", "title": "CLC Mandate", "url": "docs/clc_mandate.pdf", "org": "CEHRD / UNICEF", "type": "PDF", "description": "The mandate and core responsibilities of Community Learning Centres." },
+    { "tab": "nfe", "category": "CLC Management", "title": "CLC Management Capacity Building Resource Book 2078", "url": "docs/clc_management_capacity_building_resource_book_2078.pdf", "org": "CEHRD / UNICEF", "type": "PDF", "description": "A resource book for strengthening CLC management capacity." },
+    { "tab": "nfe", "category": "CLC Facilitation", "title": "CLC Facilitator Training Guide 2079", "url": "docs/clc_facilitator_training_guide_2079.pdf", "org": "CEHRD / UNICEF", "type": "PDF", "description": "A practical training guide for Community Learning Centre facilitators." }
+  ],
+  "literacyPlaylist": {
+    "url": "https://www.youtube.com/watch?v=V0dWdIGk3eE&list=PLCs5leGHSxtQ",
+    "competencies": [
+      {
+        "id": 1,
+        "title": "वर्ण र अक्षर",
+        "videos": [
+          { "id": "V0dWdIGk3eE", "title": "सक्षमता १ भाग १ — वर्ण र अक्षर: आधारभूत आकारहरू" },
+          { "id": "oX5ZxTq6Kes", "title": "सक्षमता १ भाग २ — वर्ण र अक्षर: व्यञ्जन वर्ण" },
+          { "id": "KiR00uo0Kjg", "title": "सक्षमता १ भाग ३ — वर्ण र अक्षर: स्वर वर्ण" },
+          { "id": "z_mShfvmsX4", "title": "सक्षमता १ भाग ४ — वर्ण र अक्षर: बाह्रखरी" },
+          { "id": "n1lhmN89opk", "title": "सक्षमता १ भाग ५ — वर्ण र अक्षर: आधा अक्षर र चिन्हहरू" }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "० देखि ९ सम्मका अङ्क र अक्षर",
+        "videos": [
+          { "id": "HSqa9oH3MhM", "title": "सक्षमता २ — ० देखि ९ सम्मका अङ्क र अक्षर" }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "१ देखि १०० सम्मका अङ्क गणना",
+        "videos": [
+          { "id": "-2ofSnYe6AA", "title": "सक्षमता ३ भाग १ — १ देखि १०० सम्मका अङ्क गणना: १ देखि २० सम्म" },
+          { "id": "jtIRu0iN9BY", "title": "सक्षमता ३ भाग २ — १ देखि १०० सम्मका अङ्क गणना: २० देखि १०० सम्म" }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "आफू र आफ्नो परिवार",
+        "videos": [
+          { "id": "08vq06il-30", "title": "सक्षमता ४ — आफू र आफ्नो परिवार" }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "मोबाइल र क्याल्कुलेटरको प्रयोग",
+        "videos": [
+          { "id": "uRvxuC9PD3k", "title": "सक्षमता ५ — मोबाइल र क्याल्कुलेटरको प्रयोग" }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "मूल्यसूची र बिल",
+        "videos": [
+          { "id": "zsuCGccFmd4", "title": "सक्षमता ६ — मूल्यसूची र बिल" }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "लेनदेनको हरहिसाब",
+        "videos": [
+          { "id": "PKfAXv953LU", "title": "सक्षमता ७ भाग १ — लेनदेनको हरहिसाब: जोड" },
+          { "id": "Z8F0EqY5EWk", "title": "सक्षमता ७ भाग २ — लेनदेनको हरहिसाब: घटाउ" },
+          { "id": "evUerUdUm9A", "title": "सक्षमता ७ भाग ३ — लेनदेनको हरहिसाब: हिसाब खाता" }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "घडी र समय",
+        "videos": [
+          { "id": "m_MwVFPwz0o", "title": "सक्षमता ८ — घडी र समय" }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "साइनबोर्ड, पोस्टर र ट्राफिक सङ्केत",
+        "videos": [
+          { "id": "g7vGGrsdD0I", "title": "सक्षमता ९ भाग १ — साइनबोर्ड, पोस्टर र ट्राफिक सङ्केत" },
+          { "id": "dbRehg6MXc0", "title": "सक्षमता ९ भाग २ — साइनबोर्ड, पोस्टर र ट्राफिक सङ्केत" }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "भित्तेपात्रो प्रयोग गरौँ",
+        "videos": [
+          { "id": "h4tNgTlG-jI", "title": "सक्षमता १० — भित्तेपात्रो प्रयोग गरौँ" }
+        ]
+      },
+      {
+        "id": 11,
+        "title": "बैङ्क भौचर र चेकको प्रयोग",
+        "videos": [
+          { "id": "wgtF7CfSLYA", "title": "सक्षमता ११ — बैङ्क भौचर र चेकको प्रयोग" }
+        ]
+      },
+      {
+        "id": 12,
+        "title": "सामुदायिक सहभागिता",
+        "videos": [
+          { "id": "6zKt-8wc5Ss", "title": "सक्षमता १२ — सामुदायिक सहभागिता" }
+        ]
+      }
+    ]
+  }
+}
