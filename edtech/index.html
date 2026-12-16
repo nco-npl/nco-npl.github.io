@@ -503,25 +503,30 @@
     let pdfOpener = null;
 
     const centerParam = new URLSearchParams(window.location.search).get('center')?.trim() || '';
-    const centerCampaign = centerCampaignMapping[centerParam] || centerParam || 'not_set';
-    if (centerParam && typeof clarity === 'function') {
-      const campaign = centerCampaign;
-      clarity('set', 'center', centerParam);
-      clarity('set', 'campaign', campaign);
+    const centerId = centerParam || 'not_set';
+    const centerName = centerCampaignMapping[centerParam] || centerParam || 'not_set';
+    if (typeof clarity === 'function') {
+      clarity('set', 'center_id', centerId);
+      clarity('set', 'center_name', centerName);
     }
     if (typeof gtag === 'function') {
-      gtag('set', 'user_properties', { center_id: centerParam || 'not_set', center_campaign: centerCampaign });
-      gtag('event', 'resource_library_view', { center_id: centerParam || 'not_set', center_campaign: centerCampaign });
+      gtag('set', 'user_properties', { center_id: centerId, center_name: centerName });
+      gtag('event', 'resource_library_view', { center_id: centerId, center_name: centerName });
     }
 
     function trackEvent(name, details = {}) {
       const payload = {
-        center_id: centerParam || 'not_set',
-        center_campaign: centerCampaign,
+        center_id: centerId,
+        center_name: centerName,
         ...details
       };
-      if (typeof gtag === 'function') gtag('event', name, payload);
-      if (typeof clarity === 'function') clarity('event', name);
+      if (typeof gtag === 'function') gtag('event', name, { ...payload, transport_type: 'beacon' });
+      if (typeof clarity === 'function') {
+        ['resource_title', 'resource_url', 'resource_collection', 'resource_category', 'resource_type', 'video_title', 'video_id', 'competency_number', 'progress_percent'].forEach(key => {
+          if (details[key] !== undefined) clarity('set', key, String(details[key]));
+        });
+        clarity('event', name);
+      }
     }
 
     function trackedUrl(rawUrl) {
@@ -530,7 +535,7 @@
         const url = new URL(rawUrl);
         url.searchParams.set('utm_source', 'technical_support');
         url.searchParams.set('utm_medium', 'bookmark');
-        url.searchParams.set('utm_campaign', centerCampaignMapping[centerParam] || centerParam);
+        url.searchParams.set('utm_campaign', centerName);
         return url.toString();
       } catch (_) {
         return rawUrl;
@@ -681,6 +686,9 @@
       if (!video) return;
       activeLiteracyIndex = index;
       activeCompetency = Number(video.competency);
+      activePlaybackSession = false;
+      reportedVideoMilestones.clear();
+      progressVideoId = video.id;
       videoStageTitle.textContent = video.title;
       videoStageMeta.textContent = `Competency ${activeCompetency} · Video ${index + 1} of ${literacyVideos.length}`;
       playlistItems.querySelectorAll('.playlist-item').forEach(item => {
@@ -807,7 +815,38 @@
     });
     let literacyPlayer = null;
     let playerReady = false;
-    const activeVideoIds = new Set();
+    let activePlaybackSession = false;
+    let progressVideoId = '';
+    let videoProgressTimer = null;
+    const reportedVideoMilestones = new Set();
+    function stopVideoProgressTracking() {
+      if (videoProgressTimer) window.clearInterval(videoProgressTimer);
+      videoProgressTimer = null;
+    }
+    function trackVideoProgress() {
+      if (!literacyPlayer || !playerReady) return;
+      const videoId = literacyPlayer.getVideoData?.().video_id || progressVideoId;
+      const duration = literacyPlayer.getDuration?.() || 0;
+      const currentTime = literacyPlayer.getCurrentTime?.() || 0;
+      if (!videoId || duration <= 0) return;
+      const percentage = Math.floor((currentTime / duration) * 100);
+      [25, 50, 75].forEach(milestone => {
+        const key = `${videoId}:${milestone}`;
+        if (percentage >= milestone && !reportedVideoMilestones.has(key)) {
+          reportedVideoMilestones.add(key);
+          const index = literacyVideos.findIndex(video => video.id === videoId);
+          const video = literacyVideos[index];
+          if (video) trackEvent('video_progress', {
+            video_title: video.title,
+            video_id: videoId,
+            competency_number: video.competency,
+            playlist_index: index + 1,
+            progress_percent: milestone,
+            resource_collection: 'literacy-video'
+          });
+        }
+      });
+    }
     function initYouTubeTracking() {
       if (literacyPlayer || !window.YT?.Player || !literacyVideos.length) return;
       const initialVideo = literacyVideos[activeLiteracyIndex];
@@ -823,16 +862,23 @@
             const videoId = data.video_id || literacyVideos[activeLiteracyIndex]?.id || '';
             const index = literacyVideos.findIndex(video => video.id === videoId);
             const video = literacyVideos[index] || literacyVideos[activeLiteracyIndex];
-            if (event.data === YT.PlayerState.PLAYING && !activeVideoIds.has(videoId)) {
-              activeVideoIds.add(videoId);
-              trackEvent('video_start', {
-                video_title: data.title || video.title,
-                video_id: videoId,
-                competency_number: video.competency,
-                playlist_index: index + 1,
-                resource_collection: 'literacy-video'
-              });
+            if (event.data === YT.PlayerState.PLAYING) {
+              if (!activePlaybackSession) {
+                activePlaybackSession = true;
+                progressVideoId = videoId;
+                trackEvent('video_start', {
+                  video_title: data.title || video.title,
+                  video_id: videoId,
+                  competency_number: video.competency,
+                  playlist_index: index + 1,
+                  resource_collection: 'literacy-video'
+                });
+              }
+              stopVideoProgressTracking();
+              videoProgressTimer = window.setInterval(trackVideoProgress, 5000);
             } else if (event.data === YT.PlayerState.ENDED) {
+              stopVideoProgressTracking();
+              trackVideoProgress();
               trackEvent('video_complete', {
                 video_title: data.title || video.title,
                 video_id: videoId,
@@ -840,6 +886,9 @@
                 playlist_index: index + 1,
                 resource_collection: 'literacy-video'
               });
+              activePlaybackSession = false;
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.CUED) {
+              stopVideoProgressTracking();
             }
           }
         }
