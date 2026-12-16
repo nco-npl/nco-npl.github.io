@@ -221,6 +221,8 @@
       transition: transform .2s ease;
     }
     .resource-card:hover { transform: translateY(-2px); border-color: #b2ccff; box-shadow: 0 8px 22px rgba(23, 37, 84, .08); }
+    .resource-card.visited h3 { color: #681da8; }
+    .resource-card.visited .open-icon { color: #8b5ab5; }
     .resource-card:hover::after { transform: scaleX(1); }
     .card-top { display: flex; min-height: 76px; align-items: flex-start; justify-content: space-between; gap: 16px; }
     .resource-icon {
@@ -287,6 +289,8 @@
     }
     .competency-button:hover { border-color: #84adff; color: var(--blue-dark); }
     .competency-button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .competency-button.completed::after { content: " ✓"; color: #16803c; font-weight: 900; }
+    .competency-button[aria-pressed="true"].completed::after { color: #d1fadf; }
     .video-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, .72fr); gap: 14px; align-items: start; }
     .video-stage, .video-playlist {
       min-width: 0;
@@ -314,6 +318,7 @@
     }
     .playlist-item:hover { background: #f2f4f7; }
     .playlist-item[aria-current="true"] { background: var(--blue-soft); color: var(--blue-dark); }
+    .playlist-item.completed .playlist-item-title::after { content: "  ✓"; color: #16803c; font-weight: 900; }
     .playlist-item-title { font-size: .8rem; font-weight: 680; line-height: 1.4; }
     .video-number {
       display: grid;
@@ -501,10 +506,34 @@
     let activeCompetency = 1;
     let activeLiteracyIndex = 0;
     let pdfOpener = null;
+    let progressCookie;
+    let progress;
+
+    function readProgress() {
+      const entry = document.cookie.split('; ').find(cookie => cookie.startsWith(`${progressCookie}=`));
+      if (!entry) return { links: [], videos: [] };
+      try { return JSON.parse(decodeURIComponent(entry.slice(progressCookie.length + 1))); }
+      catch (_) { return { links: [], videos: [] }; }
+    }
+    function saveProgress() {
+      const expires = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toUTCString();
+      document.cookie = `${progressCookie}=${encodeURIComponent(JSON.stringify(progress))}; expires=${expires}; path=/; SameSite=Lax`;
+    }
+    function rememberLink(url) {
+      if (!progress.links.includes(url)) progress.links.push(url);
+      saveProgress();
+    }
+    function markVideoComplete(videoId) {
+      if (!progress.videos.includes(videoId)) progress.videos.push(videoId);
+      saveProgress();
+      renderLiteracyVideos();
+    }
 
     const centerParam = new URLSearchParams(window.location.search).get('center')?.trim() || '';
     const centerId = centerParam || 'not_set';
     const centerName = centerCampaignMapping[centerParam] || centerParam || 'not_set';
+    progressCookie = `edtech_progress_${encodeURIComponent(centerParam || 'default')}`;
+    progress = readProgress();
     if (typeof clarity === 'function') {
       clarity('set', 'center_id', centerId);
       clarity('set', 'center_name', centerName);
@@ -573,6 +602,7 @@
       card.target = '_blank';
       card.rel = 'noopener noreferrer';
       card.setAttribute('aria-label', `${item.title} — opens in a new tab`);
+      if (progress.links.includes(item.url)) card.classList.add('visited');
 
       const top = document.createElement('div');
       top.className = 'card-top';
@@ -613,6 +643,8 @@
       card.append(top, title, description, footer);
 
       card.addEventListener('click', event => {
+        rememberLink(item.url);
+        card.classList.add('visited');
         if (item.type?.toLocaleLowerCase() === 'pdf' || item.url.toLocaleLowerCase().endsWith('.pdf')) {
           event.preventDefault();
           openPdf(item.url, item.title, card);
@@ -642,6 +674,8 @@
         button.type = 'button';
         button.className = 'competency-button';
         button.textContent = competencyTitle(competency);
+        const competencyVideosForCheck = literacyVideos.filter(video => Number(video.competency) === competency);
+        if (competencyVideosForCheck.length && competencyVideosForCheck.every(video => progress.videos.includes(video.id))) button.classList.add('completed');
         button.setAttribute('aria-pressed', competency === activeCompetency);
         button.addEventListener('click', () => {
           activeCompetency = competency;
@@ -666,6 +700,7 @@
         button.type = 'button';
         button.className = 'playlist-item';
         button.dataset.videoIndex = item.index;
+        if (progress.videos.includes(item.video.id)) button.classList.add('completed');
         button.setAttribute('aria-current', item.index === activeLiteracyIndex);
         const number = document.createElement('span');
         number.className = 'video-number';
@@ -886,6 +921,7 @@
                 playlist_index: index + 1,
                 resource_collection: 'literacy-video'
               });
+              markVideoComplete(videoId);
               activePlaybackSession = false;
             } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.CUED) {
               stopVideoProgressTracking();
